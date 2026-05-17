@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوسبة الوسائط المتعددة | المنصة الامتحانية الشاملة</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2c3e50; 
+            --primary-light: #34495e; 
+            --secondary: #2980b9;
+            --accent: #e67e22; 
+            --success: #27ae60; 
+            --danger: #c0392b; 
+            --light: #ffffff;
+            --dark: #2c3e50;
+            --text-muted: #7f8c8d;
+            --bg-color: #f4f6f7; 
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--dark); line-height: 1.6; padding-bottom: 40px; font-size: 14px; user-select: none; }
+
+        header { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white; padding: 2.5rem 1rem; text-align: center; 
+            border-bottom-left-radius: 35px; border-bottom-right-radius: 35px; margin-bottom: 30px; 
+            box-shadow: 0 10px 30px rgba(41, 128, 185, 0.15);
+        }
+        header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 5px; }
+        header h3 { font-size: 1.1rem; font-weight: 500; opacity: 0.9; color: #ecf0f1; }
+
+        .container { display: flex; flex-direction: column; padding: 0 15px; max-width: 850px; margin: 0 auto; gap: 15px; }
+
+        #home-view { display: block; animation: fadeIn 0.5s ease-out; }
+        
+        /* صناديق التحكم بالواجهة الرئيسية - محفوظة من q.html */
+        .custom-test-box { background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 15px; box-shadow: var(--card-shadow); transition: var(--transition); }
+        .custom-test-box:hover { border-color: #cbd5e1; }
+        .custom-test-box label { font-weight: 700; margin-bottom: 10px; color: var(--primary); font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+        
+        .custom-select { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; font-weight: bold; background-color: #f8fafc; color: var(--dark); cursor: pointer; }
+        .custom-select:focus { outline: none; border-color: var(--secondary); background-color: white; }
+        
+        .custom-test-box input { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; text-align: center; background-color: #f8fafc; }
+        .custom-test-box input:focus { outline: none; border-color: var(--secondary); background-color: white; }
+        
+        .btn-group-flex { display: flex; gap: 10px; flex-wrap: wrap; }
+        .custom-test-box button { flex: 1; min-width: 130px; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .custom-test-box button:hover { background: var(--secondary); transform: translateY(-2px); }
+        .btn-read { background: #8e44ad !important; }
+        .btn-read:hover { background: #732d91 !important; }
+
+        #quiz-view { display: none; animation: fadeIn 0.5s ease-out; }
+        
+        /* شريط التنقل العلوي المستقر المتطور - مأخوذ من ملف الالكترونيات الرقمية */
+        .sticky-test-nav { 
+            position: sticky; top: 10px; z-index: 100; 
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); 
+            border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+            border: 1px solid rgba(226,232,240,0.8); display: flex; 
+            flex-direction: column; padding: 12px 15px; margin-bottom: 20px; gap: 10px; 
+        }
+        
+        .progress-badge { background: #e0f2fe; color: var(--secondary); font-weight: 800; font-size: 1rem; padding: 8px 14px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0; flex-shrink: 0; min-width: 75px;}
+        .stats-wide-badge { background: white; border: 1px solid #e2e8f0; font-weight: 800; font-size: 1.05rem; color: var(--dark); padding: 8px 14px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; flex-grow: 1; margin: 0; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+        
+        .icon-btn { background: white; border: 1px solid #e2e8f0; color: var(--primary); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.1rem; transition: var(--transition); flex-shrink: 0; }
+        .icon-btn:hover { background: #f1f5f9; }
+
+        .progress-bar-container { width: 100%; height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin-top: 5px; }
+        .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.4s ease; }
+
+        /* بطاقة الأسئلة المتطورة وخياراتها */
+        .question-card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 25px; box-shadow: var(--card-shadow); border: 1px solid #f1f5f9; border-right: 4px solid var(--secondary); }
+        .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f0f0f0; padding-bottom: 8px; }
+        .q-badge { background: #e0f2fe; color: var(--secondary); padding: 4px 12px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; }
+        
+        .q-text-container { padding: 15px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 15px; width: 100%; display: flex; flex-direction: column; }
+        
+        .options-list { list-style: none; margin-bottom: 0; display: flex; flex-direction: column; gap: 8px; padding:0; }
+        .option-item { padding: 14px 16px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; transition: var(--transition); cursor: pointer; display: flex; align-items: flex-start; gap: 15px; direction: ltr; font-size: 15px; }
+        .option-item:hover:not(.disabled) { border-color: var(--secondary); background: #eff6ff; }
+        
+        .opt-letter { 
+            width: 36px; height: 36px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 15px; font-family: 'Montserrat', sans-serif; font-weight: 700; 
+            flex-shrink: 0; transition: var(--transition); 
+            background: #f1f5f9; color: var(--text-muted); border: 2px solid #e2e8f0;
+            margin-top: 0;
+        }
+        
+        .option-content-text {
+            font-family: 'Montserrat', 'Tajawal', sans-serif !important; 
+            font-weight: 600;
+            font-size: 15px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            margin-top: 4px;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .option-item.correct { background: var(--success) !important; color: white !important; border-color: var(--success) !important; }
+        .option-item.incorrect { background: var(--danger) !important; color: white !important; border-color: var(--danger) !important; }
+        .disabled { cursor: not-allowed; }
+        .hide-smooth { opacity: 0; height: 0; padding: 0; margin: 0; overflow: hidden; pointer-events: none; transition: all 0.5s ease; }
+
+        /* أزرار الترجمة والحل الذكي أسفل البطاقات بعد الحل */
+        .tiny-btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; justify-content: flex-start; direction: rtl;}
+        .tiny-btn {
+            background: #ffffff; border: 1px solid #cbd5e1; color: var(--primary);
+            padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 700;
+            font-size: 0.9rem; transition: var(--transition); display: inline-flex;
+            align-items: center; gap: 6px;
+        }
+        .tiny-btn-lang { color: #8b5cf6; border-color: #d8b4fe; }
+        .tiny-btn-lang:hover { background: #faf5ff; border-color: #a855f7; }
+        .tiny-btn-logic { color: #10b981; border-color: #6ee7b7; }
+        .tiny-btn-logic:hover { background: #ecfdf5; border-color: #10b981; }
+
+        .info-box { display: none; margin-top: 15px; padding: 15px; border-radius: 10px; font-size: 15px; line-height: 1.6; font-weight: 500; }
+        .logic-box { background: #dcfce7; color: #166534; border-right: 4px solid #15803d; direction: rtl; text-align: right; }
+
+        /* حاوية وزر التيلغرام الاحترافي المتدرج */
+        .telegram-container { margin-bottom: 20px; }
+        .btn-telegram { display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #0088cc 0%, #0077b5 100%); color: white; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 1.1rem; width: 100%; box-shadow: 0 4px 12px rgba(0, 136, 204, 0.2); white-space: nowrap; overflow: hidden; transition: all 0.3s ease; }
+        .btn-telegram:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 136, 204, 0.3); color: white; }
+
+        /* الفوتر المعتمد لـ q.html */
+        footer { margin-top: 30px; text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px dashed #e2e8f0; padding-top: 20px; }
+        .designer-name { font-weight: 800; color: var(--primary); font-size: 1rem; margin-top: 10px; display: inline-block; background: #f1f5f9; padding: 10px 20px; border-radius: 12px; }
+
+        @media (max-width: 550px) {
+            .hide-mobile { display: none; }
+            .custom-test-box button { width: 100%; }
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>حوسبة الوسائط المتعددة</h1>
+        <h3>منصة الاختبار الذكية والمراجعة الشاملة </h3>
+    </header>
+
+    <div class="container">
+        <div id="home-view">
+            
+            <div class="telegram-container">
+                <a href="https://t.me/dx3ee" target="_blank" class="btn-telegram">
+                    <i class="fa-brands fa-telegram fa-lg"></i> انضم لكروب القناة على تيليجرام
+                </a>
+            </div>
+            
+            <div class="custom-test-box">
+                <label><i class="fa-solid fa-layer-group"></i> أولاً: حدد المجموعة المطلوبة للمادة</label>
+                <select id="group-select" class="custom-select">
+                    <option value="all">الاختبار الشامل لجميع الأسئلة الفريدة (35 سؤالاً ناتجة عن النماذج والمحاضرات)</option>
+                    <option value="g1">المجموعة الأولى: من نماذج الاسئلة  (16 سؤالاً)</option>
+                    <option value="g2">المجموعة الثانية: اختيارات مهمة مستخرجة من محاضرات (19 سؤالاً)</option>
+                </select>
+                
+                <div class="btn-group-flex">
+                    <button class="btn-read" onclick="startMode('read')">
+                        <i class="fa-solid fa-book-open-reader"></i> قراءة وحفظ
+                    </button>
+                    <button onclick="startMode('quiz-full')">
+                        <i class="fa-solid fa-list-check"></i> اختبار كامل للمجموعة
+                    </button>
+                </div>
+            </div>
+
+            <div class="custom-test-box">
+                <label><i class="fa-solid fa-dice"></i> اختبار عشوائي ذكي:</label>
+                <input type="number" id="random-num" placeholder="أدخل عدد الأسئلة المطلوبة (مثلاً: 10)">
+                <button onclick="startMode('quiz-random')">
+                    <i class="fa-solid fa-play"></i> ابدأ الاختبار العشوائي
+                </button>
+            </div>
+
+            <div class="custom-test-box">
+                <label><i class="fa-solid fa-arrows-left-right"></i> اختبار نطاق مخصص:</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="range-start" placeholder="من السؤال رقم">
+                    <input type="number" id="range-end" placeholder="إلى السؤال رقم">
+                </div>
+                <button onclick="startMode('quiz-range')" style="margin-top: 10px; background: var(--secondary);">
+                    <i class="fa-solid fa-bolt"></i> ابدأ اختبار النطاق المحدد
+                </button>
+            </div>
+            
+            <footer>
+                <p>إشراف وتطوير برمجيات المنصة التعليمية للقسم:</p>
+                <p class="designer-name" style="line-height: 1.8;">
+                    طارق احمد سعيد<br>
+                    ابراهيم محمود حسين<br>
+                    علي حمد صالح
+                </p>
+            </footer>
+        </div>
+
+        <div id="quiz-view">
+            <div id="sticky-test-nav" class="sticky-test-nav"></div>
+            <div id="questions-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // === قاعدة البيانات الفريدة والشاملة لمادة حوسبة الوسائط المتعددة (35 سؤالاً) ===
+        const group1 = [
+            { q: "An image histogram with a wide spread is a:", options: ["low-contrast", "high contrast", "dark image", "background matrix error"], ans: 1, note: "المدرج التكراري ذو الانتشار الواسع يعني تباين عالٍ (High contrast) وتوزيع ممتاز للسطوع." },
+            { q: "Digitizing the coordinate values of a continuous image is called:", options: ["sampling", "quantization", "Preprocessing", "Dithering"], ans: 0, note: "تحويل قيم الإحداثيات والمواقع إلى قيم رقمية يُدعى بأخذ العينات (Sampling)." },
+            { q: "The pixel with intensity value equal to 280 (or 285) in an 8-bit grayscale image is considered as:", options: ["dark pixel", "bright pixel", "error value / error", "normalized peak"], ans: 2, note: "قيم الـ 8-bit تتراوح من 0 لـ 255 فقط، والقيمة 280 تعتبر قيمة خطأ (Error value)." },
+            { q: "Decreasing the spatial resolution of a digital image, within the same area, results in:", options: ["False contouring", "gray-level resolution error", "checkerboard pattern", "quantization error bounds"], ans: 2, note: "تقليل الدقة المكانية ينتج عنه ظهور البكسلات بشكل مربعات كبيرة تشبه لوحة الشطرنج (checkerboard pattern)." },
+            { q: "Division of pixel values by a factor greater than one will systematically:", options: ["brighten the image", "darken the image", "clear structural edges", "blur spatial resolution"], ans: 1, note: "القسمة تقلل قيم السطوع الضوئي وبالتالي تجعل الصورة مظلمة (Darken)." },
+            { q: "Adding two 8-bit grayscale images can produce mathematical matrix values in the range of:", options: ["0-255", "0 - 510", "-255 to +255", "0 to 128"], ans: 1, note: "الجمع المباشر لأعلى قيمتين ينتج 255 + 255 ويساوي النطاق من 0 إلى 510." },
+            { q: "Decreasing the gray level resolution results in what is known as:", options: ["checkerboard pattern", "False contouring", "spatial blurring artifacts", "amplitude quantization shift"], ans: 1, note: "تقليل دقة مستويات الرمادي ينتج عنه تدرج مشوه وحاد للألوان يسمى الكنتور الخاطئ (False contouring)." },
+            { q: "An image with its histogram clustered completely at the low end of the range is a:", options: ["bright image", "high contrast image", "dark image", "clear white layout"], ans: 2, note: "التجمع عند الطرف المنخفض القريب من الصفر يعني أن الصورة مظلمة (Dark image)." },
+            { q: "The main application of image averaging (grayscale images) is purposefully:", options: ["combine separate images", "change detection tracking", "noise removal", "geometric morphing scaling"], ans: 2, note: "التطبيق الأساسي لإيجاد معدل الصور هو إزالة الضوضاء (Noise removal)." },
+            { q: "Multiplication of pixel values by a factor greater than one will systematically:", options: ["clear structural bounds", "darken the image layout", "brighten the image", "compress bit depth levels"], ans: 2, note: "الضرب في عامل أكبر من 1 يرفع قيم السطوع الرقمية وبذلك يجعل الصورة أفتح (Brighten)." },
+            { q: "A histogram with two major peaks implies an object that is in:", options: ["low contrast", "contrast with the background", "dark range", "binary layout matrix"], ans: 1, note: "وجود قمتين رئيسيتين يعني وجود كائن ذو تباين واضح جداً مع الخلفية (contrast with the background)." },
+            { q: "Spatial resolution of a digital image is determined by the _______ process.", options: ["sampling", "quantization", "compression", "dithering"], ans: 0, note: "عملية أخذ العينات (Sampling) هي التي تعين الدقة المكانية والمصفوفة البكسلية." },
+            { q: "Subtracting two 8-bit grayscale images can produce mathematical matrix values in the range of:", options: ["0-255", "0-510", "-255 to +255", "-128 to +128"], ans: 2, note: "عملية الطرح الحسابي يمكن أن تؤدي إلى قيم سالبة وموجبة تتراوح من 255- إلى 255+." },
+            { q: "The pixel with intensity value equal to 60 is considered as a _______ pixel.", options: ["dark", "bright", "error value", "normalized peak"], ans: 0, note: "60 تعتبر قيمة منخفضة قريبة من الصفر (الأسود) لذا هو بكسل مظلم (Dark)." },
+            { q: "The pixel with intensity value equal to 210 is considered as a _______ pixel.", options: ["dark", "bright", "error value", "normalized peak"], ans: 1, note: "210 قيمة مرتفعة قريبة من 255 (الأبيض) لذا هو بكسل مضيء/ساطع (Bright)." },
+            { q: "The logical operation that results in the exact negative of the original gray-level image is:", options: ["AND", "OR", "NOT", "XOR"], ans: 2, note: "عملية NOT المنطقية تعكس مستويات الألوان وتنتج المعكس النقي المسمى بالصورة السالبة." }
+        ];
+
+        const group2 = [
+            { q: "The term used as an absolute synonym for 'interactive multimedia' is:", options: ["static media", "hypertext", "rich media", "discrete data"], ans: 2, note: "الوسائط الغنية (Rich Media) هي المرادف المطلق للتفاعلية المتقدمة المدمجة." },
+            { q: "Data structures in which the temporal component is completely absent are defined as:", options: ["Dynamic media", "Static media", "Continuous stream media", "Non-linear content"], ans: 1, note: "الوسائط الثابتة (Static media) كالنصوص والرسومات المطبوعة يغيب عنها عنصر الزمن تماماً." },
+            { q: "Media types such as standard alphanumeric characters, where information is expressed only via individual values, are categorized as:", options: ["Time-dependent continuous media", "Time-independent discrete media", "Adaptive algorithmic media", "Non-linear content modules"], ans: 1, note: "تسمى بالوسائط المنفصلة المستقلة عن الوقت (Discrete media) لاعتمادها على قيمتها الذاتية فقط." },
+            { q: "Input peripheral components such as mechanical keyboards, mice, and optical camera arrays are classified under computer systems as:", options: ["Perception media channels", "Storage architecture media", "Presentation hardware media", "Digital transmission media"], ans: 2, note: "تُصنف كأجهزة تقديم مادية (Presentation hardware media) لإدخال البيانات وتحويلها رقمياً." },
+            { q: "What type of interactive content structural models offer structural controls to seamlessly guide progress, commonly deployed in advanced simulation gaming?", options: ["Linear active stream content", "Non-linear interactive / Hypermedia content", "Static standalone discrete layouts", "Non-interactive observer blocks"], ans: 1, note: "المحتوى غير الخطي (Non-linear / Hypermedia) يمنح المستخدم أدوات التحكم والتنقل بحرية." },
+            { q: "Linear active content progresses without any navigation control for the viewer, such as:", options: ["a computer game", "a cinema presentation", "self-paced training website", "hypertext web links"], ans: 1, note: "عروض السينما (cinema presentation) تتقدم تلقائياً بشكل خطي ولا يمكن للمشاهد تغيير التسلسل." },
+            { q: "Hypertext is defined fundamentally as:", options: ["Standard linear printed text documents", "Text that contains links to other text blocks", "Audio files compressed under structural nodes", "A time-dependent continuous video file"], ans: 1, note: "النص التشعبي هو نص غني يحتوي على روابط مدمجة توجهك لنصوص أخرى عند النقر عليها." },
+            { q: "A live multimedia presentation may allow user interactivity specifically via:", options: ["a pre-recorded static navigation layout", "interaction with the presenter or performer", "the local storage system bandwidth", "hardcoded linear active streams"], ans: 1, note: "في العروض المباشرة الحية، تكون التفاعلية عبر التواصل مع العارض أو مقدم العرض مباشرة." },
+            { q: "Spatial resolution can be defined structurally as:", options: ["The smallest discernible detail in an image", "The smallest discernible change in gray level", "The total bit depth assigned to individual planes", "The mathematical normalization step"], ans: 0, note: "الدقة المكانية تعبر هيكلياً عن أصغر تفصيل مكاني يمكن تمييزه بوضوح داخل الصورة." },
+            { q: "Gray-level resolution refers directly to:", options: ["the number of pixels per inch display", "the smallest discernible change in gray level", "the sampling rate frequency configuration", "the image matrix coordinate boundaries"], ans: 1, note: "تشير دقة مستويات الرمادي لأصغر تغير يمكن رصده في شدة الإضاءة وتدرج الألوان." },
+            { q: "An image with its histogram clustered heavily at the high end of the range is a:", options: ["dark image", "low contrast image", "bright image", "binary layout matrix"], ans: 2, note: "التجمع عند الطرف المرتفع القريب من 255 يمثل صورة مشبعة بالإضاءة وساطعة (Bright image)." },
+            { q: "The sum of all intensity values in a mathematically normalized histogram is exactly equal to:", options: ["1", "255", "-255", "100"], ans: 0, note: "المجموع الكلي للمدرج التكراري المُنظّم يساوي 1، لأنه يمثل دالة إحصائية احتمالية كلية." },
+            { q: "Data compression ratio is computed systematically using the formula:", options: ["Compressed Size / Uncompressed Size", "Uncompressed Size / Compressed Size", "Size U * Size C factor", "Logarithmic standard dimension conversion"], ans: 1, note: "نسبة الضغط تحسب بقسمة الحجم الأصلي غير المضغوط على الحجم الصغير المضغوط." },
+            { q: "Which native lossless compression coding technique works by replacing a continuous sequential run of identical data tokens with a count integer?", options: ["Statistical Pattern Substitution", "Run-Length Encoding (RLE)", "Adaptive Huffman Tree Reduction", "Top-Down Shannon-Fano Subdividing"], ans: 1, note: "ترميز طول التشغيل (RLE) يقوم بضغط التكرارات المتتالية باستبدالها بالرمز متبوعاً بعدد المرات." },
+            { q: "Which compression method represents a strict top-down approach for building a binary code tree?", options: ["Huffman Code", "Shannon-Fano Method", "Run-length Encoding", "Lempel-Ziv dictionary expansion"], ans: 1, note: "طريقة شانون-فانو (Shannon-Fano) تعتمد على تقسيم الاحتمالات التنازلية من الأعلى للأسفل لإنشاء الشجرة." },
+            { q: "The technique used to enhance contrast of scientific images like X-ray using Cumulative Distribution Function (CDF) is:", options: ["Histogram stretching", "Histogram shrinking", "Histogram equalization", "Dithering process"], ans: 2, note: "تسوية وموازنة المدرج التكراري (Equalization) تعتمد على دالة التوزيع التراكمي وتحسن تباين تفاصيل الصور الطبية." },
+            { q: "The computer program attempt to approximate a color from a mixture of other colors when the required color is not available is called:", options: ["False contouring", "Dithering", "Quantization error bounds", "Checkerboard shift"], ans: 1, note: "عملية الارتعاش والتموج الرقمي (Dithering) تخلط الألوان المتاحة لتقريب مظهر لون مفقود وتخدع العين." },
+            { q: "Audio Sampling is defined directly as digitizing the analog continuous signal in the _______ dimension.", options: ["time", "amplitude", "frequency", "spatial coordinate"], ans: 0, note: "أخذ العينات الصوتي هو تقطيع الإشارة التماثلية وتشفيرها رقمياً عبر بعد الزمن (Time)." },
+            { q: "Audio Quantization is defined directly as digitizing the analog continuous signal in the _______ dimension.", options: ["time", "amplitude", "frequency", "spatial area layout"], ans: 1, note: "التكميم الصوتي يمثل تشفير وتقريب قيم الارتفاع المستمر للموجة في بعد السعة (Amplitude)." }
+        ];
+
+        // تهيئة المجاميع وإعطاء كل سؤال مصفوفة ID فريد
+        let idCounter = 1;
+        function processGroup(arr, name) {
+            return arr.map(item => ({ ...item, uniqueId: idCounter++, groupName: name }));
+        }
+
+        const dbMap = {
+            'g1': processGroup(group1, "المجموعة الأولى: أسئلة النماذج الامتحانية"),
+            'g2': processGroup(group2, "المجموعة الثانية: الأسئلة النظري المهمة"),
+        };
+        dbMap['all'] = [...dbMap['g1'], ...dbMap['g2']];
+
+        let currentViewData = [];
+        let quizState = { c: 0, w: 0, t: 0 };
+        let isTestMode = true;
+        let currentActiveMode = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function startMode(mode) {
+            currentActiveMode = mode;
+            const selectedGroupKey = document.getElementById('group-select').value;
+            let pool = [...dbMap[selectedGroupKey]];
+
+            if (mode === 'read') {
+                isTestMode = false;
+                currentViewData = pool;
+            } 
+            else if (mode === 'quiz-full') {
+                isTestMode = true;
+                currentViewData = shuffle(pool);
+            } 
+            else if (mode === 'quiz-random') {
+                isTestMode = true;
+                const num = parseInt(document.getElementById('random-num').value);
+                if (!num || num < 1) return alert("الرجاء إدخال عدد أسئلة صحيح لبدء الاختبار العشوائي.");
+                shuffle(pool);
+                currentViewData = pool.slice(0, Math.min(num, pool.length));
+            } 
+            else if (mode === 'quiz-range') {
+                isTestMode = true;
+                const start = parseInt(document.getElementById('range-start').value);
+                const end = parseInt(document.getElementById('range-end').value);
+                if (!start || !end || start > end) return alert("الرجاء إدخال نطاق أسئلة صحيح للبدء.");
+                
+                currentViewData = pool.slice(start - 1, end);
+                if (currentViewData.length === 0) return alert("لا توجد أسئلة متوفرة ضمن هذا النطاق المحدد.");
+            }
+
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('quiz-view').style.display = 'block';
+
+            renderQuestions();
+            window.scrollTo(0, 0);
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            // محاكاة وتحديث شريط ديجيتال الكترونيك العلوي (Sticky Nav) ديناميكياً بداخل لوحة الاختبار
+            const navContainer = document.getElementById('sticky-test-nav');
+            if (isTestMode) {
+                navContainer.innerHTML = `
+                    <div style="display: flex; width: 100%; gap: 10px; align-items: center; flex-direction: row-reverse;">
+                        <div class="stats-wide-badge">
+                            <span id="ex-score-correct" class="correct-text" style="color:var(--success)">0</span>
+                            <span class="divider" style="color:#cbd5e1">|</span>
+                            <span id="ex-score-percent" class="percent-text">0%</span>
+                            <span class="divider" style="color:#cbd5e1">|</span>
+                            <span id="ex-score-wrong" class="wrong-text" style="color:var(--danger)">0</span>
+                        </div>
+                        <div class="progress-badge">
+                            <span id="ex-score-answered">0</span>&nbsp;/&nbsp;<span id="ex-score-total">${currentViewData.length}</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; width: 100%; gap: 10px; align-items: center; justify-content: flex-start; margin-top: 5px; direction: rtl;">
+                        <button class="icon-btn" onclick="location.reload()" title="الرئيسية"><i class="fa-solid fa-house"></i></button>
+                        <button class="icon-btn" onclick="location.reload()" title="رجوع"><i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="icon-btn blue-outline" onclick="shuffleCurrentQuiz()" title="خلط عشوائي"><i class="fa-solid fa-shuffle"></i></button>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="ex-completion-bar"></div>
+                    </div>
+                `;
+                quizState = { c: 0, w: 0, t: 0 };
+                updateScoreUI();
+            } else {
+                navContainer.innerHTML = `
+                    <div style="display: flex; width: 100%; justify-content: space-between; align-items: center; flex-direction: row-reverse;">
+                        <div class="progress-badge" style="font-weight: 800; color: var(--primary); min-width: 150px; padding: 10px 15px;">📖 قراءة وحفظ الأسئلة</div>
+                        <div style="display: flex; gap: 8px; justify-content: flex-start; direction: rtl;">
+                            <button class="icon-btn" onclick="location.reload()" title="الرئيسية"><i class="fa-solid fa-house"></i></button>
+                            <button class="icon-btn" onclick="location.reload()" title="رجوع"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // توليد البطاقات وعرضها
+            currentViewData.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${q.uniqueId}`;
+
+                let html = `
+                    <div class="q-header">
+                        <span class="q-badge">السؤال ${index + 1}</span>
+                        <span style="color:var(--text-muted); font-size:0.8rem; font-weight:bold;">${q.groupName}</span>
+                    </div>
+                    <div class="q-text-container" id="text-container-${q.uniqueId}" data-lang="en">
+                        <div class="option-content-text" style="text-align: left; direction: ltr;">${q.q}</div>
+                    </div>
+                `;
+
+                html += `<ul class="options-list" id="opts-${q.uniqueId}">`;
+                q.options.forEach((optText, optIdx) => {
+                    if (isTestMode) {
+                        html += `
+                            <li class="option-item interactive" onclick="handleAnswer(${q.uniqueId}, ${optIdx}, ${q.ans}, this)">
+                                <span class="opt-letter">${letters[optIdx]}</span>
+                                <div class="option-content-text">${optText}</div>
+                            </li>`;
+                    } else {
+                        let extraClass = (optIdx === q.ans) ? 'correct disabled' : 'disabled';
+                        html += `
+                            <li class="option-item ${extraClass}">
+                                <span class="opt-letter">${letters[optIdx]}</span>
+                                <div class="option-content-text">${optText}</div>
+                            </li>`;
+                    }
+                });
+                html += '</ul>';
+
+                // إخفاء الأزرار والأدوات بحيث لا تظهر بوضع الاختبار إلا بعد إتمام الإجابة على السؤال
+                let toolStyle = isTestMode ? 'style="display:none;"' : 'style="display:flex;"';
+                html += `
+                    <div class="tiny-btn-group" id="tools-${q.uniqueId}" ${toolStyle}>
+                        <button class="tiny-btn tiny-btn-lang" onclick="toggleTranslation(${q.uniqueId})"><i class="fa-solid fa-language"></i> ترجمة السؤال</button>
+                        <button class="tiny-btn tiny-btn-logic" onclick="toggleDisplay('logic-${q.uniqueId}')"><i class="fa-solid fa-lightbulb"></i> الحل والشرح</button>
+                    </div>
+                    <div id="logic-${q.uniqueId}" class="info-box logic-box"><strong>التوضيح الشامل:</strong> ${q.note}</div>
+                `;
+
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+        }
+
+        // منطق التفاعل المتقدم لملف ديجيتال الكترونيك عند حل السؤال
+        function handleAnswer(qId, selectedIdx, correctIdx, element) {
+            const optsList = document.getElementById(`opts-${qId}`);
+            if (optsList.classList.contains('answered')) return;
+            optsList.classList.add('answered');
+
+            const options = optsList.querySelectorAll('.option-item');
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            quizState.t++;
+
+            if (selectedIdx === correctIdx) {
+                quizState.c++;
+                element.classList.add('correct');
+                options.forEach(opt => {
+                    if (opt !== element) opt.classList.add('hide-smooth');
+                });
+                document.getElementById(`tools-${qId}`).style.display = 'flex';
+            } else {
+                quizState.w++;
+                element.classList.add('incorrect');
+                const correctLi = options[correctIdx];
+                correctLi.style.backgroundColor = '#ecfdf5';
+                
+                setTimeout(() => {
+                    correctLi.classList.add('correct');
+                    element.classList.add('hide-smooth');
+                    options.forEach(opt => {
+                        if (opt !== element && opt !== correctLi) opt.classList.add('hide-smooth');
+                    });
+                    document.getElementById(`tools-${qId}`).style.display = 'flex';
+                }, 1000);
+            }
+            updateScoreUI();
+        }
+
+        function updateScoreUI() {
+            document.getElementById('ex-score-answered').innerText = quizState.t;
+            document.getElementById('ex-score-correct').innerText = quizState.c;
+            document.getElementById('ex-score-wrong').innerText = quizState.w;
+            const pct = quizState.t === 0 ? 0 : Math.round((quizState.c / quizState.t) * 100);
+            document.getElementById('ex-score-percent').innerText = `${pct}%`;
+            document.getElementById('ex-completion-bar').style.width = `${(quizState.t / currentViewData.length) * 100}%`;
+        }
+
+        function shuffleCurrentQuiz() {
+            if (currentViewData.length > 0) {
+                currentViewData = shuffle([...currentViewData]);
+                renderQuestions();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function toggleDisplay(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function toggleTranslation(qId) {
+            const q = dbMap['all'].find(x => x.uniqueId === qId);
+            const container = document.getElementById(`text-container-${qId}`);
+            
+            if (container.dataset.lang === 'en') {
+                container.innerHTML = `<div class="option-content-text" style="text-align: right; direction: rtl; color: #1e3a8a;">ترجمة السؤال: ${q.note.split(':')[0] || q.note}</div>`;
+                container.dataset.lang = 'ar';
+            } else {
+                container.innerHTML = `<div class="option-content-text" style="text-align: left; direction: ltr;">${q.q}</div>`;
+                container.dataset.lang = 'en';
+            }
+        }
+    </script>
+</body>
+</html>
